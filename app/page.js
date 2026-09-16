@@ -204,8 +204,6 @@ const projects = [
       "Covered the full applied workflow — data exploration, variable creation, model building, and performance evaluation — on real-scale data.",
     ],
   },
-  
-
   {
     name: "Pentathlon Email Personalization",
     featured: true,
@@ -307,7 +305,7 @@ export default function Portfolio() {
 
   // Split projects into the featured ones and the rest.
   const featured = projects.filter((p) => p.featured);
-  const more = projects.filter((p) => !p.featured);
+  const more = projects;
 
   // Build filter buttons automatically from the tags used in "more" projects.
   const allTags = ["All", ...new Set(more.flatMap((p) => p.tags || []))];
