@@ -47,35 +47,29 @@ const experience = [
     org: "University of California, San Diego, CA",
     when: "05/2025 — Present",
     points: [
-      "Built and deployed automated data-quality monitoring for 30,000+ records using Python validation checks and anomaly logic to surface inconsistencies in real time.",
-      "Standardized definitions and controls with SQL and Python, reducing reporting risk and automating recurring exception reporting to remove manual QA bottlenecks.",
+      "Designed and built reusable Python data-quality checks across 30,000+ banking records and 5+ source systems, applying duplicate detection, completeness rules, and variable standardization to flag ~15% of records that would have corrupted further analysis.",
+      "Built and deployed automated Python scripts to classify incoming email and text responses as valid or noise, filtering out an estimated ~70% of unusable records and significantly cutting manual review time.",
+      "Mapped the remaining valid responses back to their originating banks by parsing message content, email domains, and sender names for bank identifiers."
     ],
   },
   {
-    role: "Business Consultant — Thermo Fisher",
+    role: "Data Analyst (Consulting for Thermo Fisher)",
     org: "University of California, San Diego, CA",
     when: "04/2025 — 06/2025",
     points: [
-      "Created self-serve Tableau dashboards and drill-down scorecards, merging ~14,000 records with SQL and Python to remove reporting bottlenecks.",
-      "Conducted feature engineering and statistical analysis to isolate friction points in order-fulfillment, translating findings into prioritized operational changes.",
+      "Drove the modeling effort linking ~1,800 customer-survey responses and ~12,000 internal KPI records to Customer Allegiance Score, identifying order-to-ship time as the top driver of satisfaction to guide operational priorities.",
+      "Compared four predictive approaches in Python across 14 quarters of data, narrowing dozens of candidate factors down to the 7–8 that actually predicted satisfaction — reaching 84% precision and 78% recall so the team could focus on fixes proven to move the score.",
+      "Delivered findings through interactive Tableau dashboards and handed off the models to the client for ongoing satisfaction tracking with internal teams.",
     ],
   },
   {
-    role: "Business Analyst — Delivery",
+    role: "Business Analyst",
     org: "Quantiphi Analytics, Bangalore, India",
-    when: "11/2022 — 08/2023",
+    when: "07/2021 — 08/2023",
     points: [
-      "Led cross-functional delivery of an automated recommendation workflow from concept to AWS-hosted deployment (Amazon S3, EC2).",
-      "Partnered with Product and Engineering to define success metrics, ensuring Spark and SQL-driven analytics aligned with business outcomes.",
-    ],
-  },
-  {
-    role: "Business Analyst — Presales",
-    org: "Quantiphi Analytics, Bangalore, India",
-    when: "07/2021 — 11/2022",
-    points: [
-      "Led GTM strategy and design for custom AI solutions, translating client discovery into scoped approaches for $100K–$250K proposals.",
-      "Synthesized pipeline and whitespace data to identify growth opportunities and built executive-ready presentations for strategic planning and QBRs.",
+      "Scoped and pitched 100+ analytics and AI engagements to senior stakeholders across finance, media & entertainment, and healthcare, converting 10–20% into $100K–250K opportunities.",
+      "Supported delivery of an adaptive e-learning recommendation engine (selecting each student's next question by difficulty from prior performance), handling data cleaning, duplicate detection, and field validation to prepare model-ready data.",
+      "Partnered across Product, Engineering, and client teams through Agile delivery and AWS solution discussions, supporting the solution to 82% accuracy and adoption by real students.",
     ],
   },
 ];
@@ -173,7 +167,7 @@ const projects = [
 
   {
     name: "Statistical Modeling & Hypothesis Testing",
-    featured: false,
+    featured: true,
     blurb: "Regression & hypothesis testing, pricing analytics, and Monte Carlo simulation — shown through charts, diagnostics, and methods.",
     stack: ["Python", "statsmodels", "scipy", "NumPy"],
     tags: ["Python", "Statistics", "Machine Learning"],
@@ -214,7 +208,7 @@ const projects = [
 
   {
     name: "Pentathlon Email Personalization",
-    featured: false,
+    featured: true,
     blurb: "Per-customer promotional-message targeting via two-stage expected-profit modeling across four ML model families.",
     stack: ["Python", "XGBoost", "scikit-learn"],
     tags: ["Python", "Machine Learning", "Growth"],
