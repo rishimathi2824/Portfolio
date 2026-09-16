@@ -571,10 +571,6 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
-
-      <div className="footer-note">
-        © {new Date().getFullYear()} {profile.name} · Built with Next.js
-      </div>
     </>
   );
 }
