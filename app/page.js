@@ -9,7 +9,7 @@ import { useState, useEffect } from "react";
 const profile = {
   name: "Rishikumar Mathiazhagan",
   title: "Data Analyst",
-  bio: "Analyst with 3+ years of experience and an MS in Business Analytics from UC San Diego. I build SQL and Python pipelines that bring together messy, multi-source data, automate repetitive processes, and ship dashboards, predictive models, and AI tools — with client-facing experience scoping analytics and AI solutions and translating requirements into technical projects.",
+  bio: "Analyst with 3+ years of experience and an MS in Business Analytics from UC San Diego. I build SQL and Python pipelines that bring together messy, multi-source data, automate repetitive processes, and ship dashboards, predictive models, and AI tools, with client-facing experience scoping analytics and AI solutions and translating requirements into technical projects.",
   email: "rishimathi@gmail.com",
   phone: "(858) 241-1288",
   linkedin: "https://www.linkedin.com/in/rishimathi",
