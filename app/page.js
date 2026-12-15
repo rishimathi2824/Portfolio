@@ -8,8 +8,8 @@ import { useState, useEffect } from "react";
 
 const profile = {
   name: "Rishikumar Mathiazhagan",
-  title: "Analytical Data Professional",
-  bio: "Analytical data professional with 3+ years of experience and an MS in Business Analytics, specializing in actionable analytics, A/B testing, and KPI optimization to drive paid user acquisition and growth.",
+  title: "Data Analyst",
+  bio: "Analyst with 3+ years of experience and an MS in Business Analytics from UC San Diego. I build SQL and Python pipelines that bring together messy, multi-source data, automate repetitive processes, and ship dashboards, predictive models, and AI tools — with client-facing experience scoping analytics and AI solutions and translating requirements into technical projects.",
   email: "rishimathi@gmail.com",
   phone: "(858) 241-1288",
   linkedin: "https://www.linkedin.com/in/rishimathi",
@@ -20,46 +20,50 @@ const profile = {
 
 const skills = [
   {
-    title: "Programming & Big Data",
-    items: ["Python", "Pandas", "NumPy", "Scikit-Learn", "SQL", "R"],
+    title: "Programming & Data",
+    items: ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL", "PySpark"],
   },
   {
-    title: "Operations & AI",
-    items: ["AI Automations", "Gen AI Agents", "Workflow Streamlining", "Automated QA"],
+    title: "Modeling & Analytics",
+    items: ["XGBoost", "Predictive Modeling", "Regression & Classification", "A/B Testing", "Hypothesis Testing"],
   },
   {
     title: "Data Engineering",
-    items: ["ETL Pipelines", "Data Quality", "Data Modeling", "Data Integration"],
+    items: ["ETL / Data Pipelines", "dbt", "Data Quality"],
   },
   {
-    title: "BI & Analytics",
-    items: ["Tableau", "Power BI", "Excel Modeling", "A/B Testing", "Statistics"],
+    title: "BI & Visualization",
+    items: ["Tableau", "Power BI"],
   },
   {
-    title: "Cloud & Collaboration",
-    items: ["AWS (S3, EC2)", "Databricks", "Agile / Jira", "Git / GitHub"],
+    title: "AI & Cloud",
+    items: ["Claude API & LLM Agents", "AI-Assisted Development", "AWS", "Git / GitHub"],
+  },
+  {
+    title: "Consulting & Delivery",
+    items: ["Requirements Gathering & Solution Scoping", "Stakeholder Management"],
   },
 ];
 
 const experience = [
   {
-    role: "Research Assistant",
+    role: "Data Analyst",
     org: "University of California, San Diego, CA",
     when: "05/2025 — Present",
     points: [
-      "Designed and built reusable Python data-quality checks across 30,000+ banking records and 5+ source systems, applying duplicate detection, completeness rules, and variable standardization to flag ~15% of records that would have corrupted further analysis.",
-      "Built and deployed automated Python scripts to classify incoming email and text responses as valid or noise, filtering out an estimated ~70% of unusable records and significantly cutting manual review time.",
-      "Mapped the remaining valid responses back to their originating banks by parsing message content, email domains, and sender names for bank identifiers."
+      "Built reusable Python/SQL data-quality pipelines sourcing 30,000+ banking records from 5+ systems, applying validation, reconciliation, duplicate detection, and standardization to flag ~15% of records for review.",
+      "Built a Python scheduling tool with AI-assisted development that loads weekly Excel files and staff shifts into DuckDB, validates them with automated dbt data-quality tests, and applies rule-based logic to allocate each week's work across staff by shift hours.",
+      "Automated Python-based text/email processing and entity matching, filtering out roughly two-thirds of replies that were newsletters and mapping valid records to originating banks by sender domain and message content.",
     ],
   },
   {
-    role: "Data Analyst (Consulting for Thermo Fisher)",
+    role: "Data Analyst (Capstone for Thermo Fisher)",
     org: "University of California, San Diego, CA",
     when: "04/2025 — 06/2025",
     points: [
-      "Drove the modeling effort linking ~1,800 customer-survey responses and ~12,000 internal KPI records to Customer Allegiance Score, identifying order-to-ship time as the top driver of satisfaction to guide operational priorities.",
-      "Compared four predictive approaches in Python across 14 quarters of data, narrowing dozens of candidate factors down to the 7–8 that actually predicted satisfaction — reaching 84% precision and 78% recall so the team could focus on fixes proven to move the score.",
-      "Delivered findings through interactive Tableau dashboards and handed off the models to the client for ongoing satisfaction tracking with internal teams.",
+      "Tested hypotheses on what drove customer satisfaction across survey responses and KPI records using SQL and Pandas, identifying order-to-promise time and order status communication as top drivers and recommending pilots on expedited delivery and proactive delay updates.",
+      "Built and compared four predictive models in Python (Scikit-learn) on 12 quarters of survey responses, narrowing dozens of candidate drivers with VIF and permutation importance and reaching 84% weighted precision and 78% recall.",
+      "Developed interactive Tableau dashboards to visualize customer satisfaction and operational KPIs, showing how each key driver moved the score and letting the client monitor trends over time.",
     ],
   },
   {
@@ -67,9 +71,9 @@ const experience = [
     org: "Quantiphi Analytics, Bangalore, India",
     when: "07/2021 — 08/2023",
     points: [
-      "Scoped and pitched 100+ analytics and AI engagements to senior stakeholders across finance, media & entertainment, and healthcare, converting 10–20% into $100K–250K opportunities.",
-      "Supported delivery of an adaptive e-learning recommendation engine (selecting each student's next question by difficulty from prior performance), handling data cleaning, duplicate detection, and field validation to prepare model-ready data.",
-      "Partnered across Product, Engineering, and client teams through Agile delivery and AWS solution discussions, supporting the solution to 82% accuracy and adoption by real students.",
+      "Translated client requirements into clear specifications for Product and Engineering teams and supported delivery of an adaptive e-learning recommendation engine, preparing and validating student-performance data with SQL and Python.",
+      "Collaborated with Product and Engineering teams to map AWS-based data pipelines, developing an understanding of how data moved through Amazon S3, SageMaker, Lambda, and API Gateway for model training and inference.",
+      "Scoped and pitched 60+ analytics and AI prospect conversations across finance, media & entertainment, and healthcare, translating stakeholder requirements into solutions and converting 10–20% into qualified $100K–250K opportunities.",
     ],
   },
 ];
@@ -78,7 +82,7 @@ const education = [
   {
     school: "University of California, San Diego, CA",
     degree: "M.S. in Business Analytics",
-    when: "Dec 2025 · GPA 3.8",
+    when: "Jul 2024 – Dec 2025 · GPA 3.8",
   },
   {
     school: "Manipal Institute of Technology, India",
@@ -88,121 +92,37 @@ const education = [
 ];
 
 /* PROJECTS
-   - Set `featured: true` on the 3 you want shown as big cards up top.
-     (If you mark more or fewer than 3, it still works — it shows whatever
-      you flag as featured. Aim for 3 to match the layout.)
+   - Set `featured: true` on the ones you want shown as big tabs up top.
    - `tags` are the filter buttons in "More Projects" (tools / use cases).
      The filter list builds itself from whatever tags you use here.
    - To add a project: copy one block, edit it, done. Tabs/filters auto-update.
 */
 const projects = [
   {
-    name: "Intuit Next-Best-Offer Targeting",
+    name: "AML Analytics Agent",
     featured: true,
-    blurb: "Regression propensity models + A/B testing that drove $380K in incremental profit.",
-    stack: ["Python", "Regression", "A/B Testing"],
-    tags: ["Python", "A/B Testing", "Growth"],
+    blurb: "Natural-language analytics agent that turns questions into safe, self-correcting SQL over a 255K-transaction bank database.",
+    stack: ["Python", "Claude API (Tool Use)", "SQLite", "Streamlit"],
+    tags: ["Python", "AI Agents", "SQL"],
     points: [
-      "Built regression-based propensity models and automated Python/SQL pipelines to forecast upgrade likelihood across 75,000 small-business customers.",
-      "Designed and analyzed A/B tests to validate lift and tune targeting thresholds, translating results into a repeatable campaign strategy that drove $380K in incremental profit.",
-      "Benchmarked a neural-network model to capture non-linear signals and folded the strongest insights into an interpretable solution to improve targeting quality and stakeholder trust.",
+      "Built a natural-language analytics agent (Claude API tool-use) that turns plain-English questions into SELECT-only, self-correcting SQL over a 255K-transaction bank database.",
+      "Added an evaluation harness that catches plausible-but-wrong answers — such as mixed-currency sums — so the agent fails safely instead of returning confident errors.",
+      "Constrained the agent to read-only queries with self-correction, making it safe to point at real transaction data.",
     ],
-    link: "https://github.com/rishimathi2824/Intuit---Targeting",
-  },
-  {
-    name: "Credit Card Financial Dashboard",
-    featured: true,
-    blurb: "Interactive Power BI dashboard on PostgreSQL visualizing $55M in revenue.",
-    stack: ["PostgreSQL", "Power BI", "DAX"],
-    tags: ["Power BI", "SQL", "Dashboards"],
-    points: [
-      "Developed an interactive Power BI dashboard on PostgreSQL to visualize $55M in revenue and $45M in transaction volume.",
-      "Quantified KPIs including delinquency (6.06%) and activation (57%), optimizing risk monitoring.",
-      "Engineered DAX measures tracking WoW performance — found a 28.8% revenue spike and 93% transaction contribution from Blue & Silver segments.",
-    ],
-    link: "https://app.powerbi.com/view?r=eyJrIjoiMDczNWZiODYtMDU2ZC00YWYzLWJmMDYtZTEyODU5MWM1OTRkIiwidCI6IjhhMTk4ODczLTRmZWMtNGU3Ni04MTgyLWNhNDc5ZWRiYmQ2MCIsImMiOjZ9",
-  },
-  {
-    name: "Customer Churn & Lifetime Value Analysis",
-    featured: true,
-    blurb: "Weighted churn model on 39K customers with a 60-month CLV impact model.",
-    stack: ["Python", "Logistic Regression", "Neural Nets"],
-    tags: ["Python", "Machine Learning", "Growth"],
-    points: [
-      "Built a weighted logistic-regression churn model on 39,000 customers calibrated to a 2% base rate, captured non-linear effects via a neural-network benchmark, and identified top churn drivers through permutation importance.",
-      "Designed a data-driven retention strategy and 60-month CLV impact model, prioritizing cohorts with churn up to 4.17% vs. a 2% baseline and validating offer economics with 8% annual growth and a 10% discount rate.",
-      "Translated churn drivers into a targeted retention playbook (device upgrades, overage-plan adjustments, proactive service-quality outreach, segment offers), sizing expected churn reduction across priority cohorts.",
-    ],
-    link: "https://github.com/rishimathi2824/Churn-Prediction",
-  },
-
-  // ── More projects (not featured). Add as many as you like below. ──
-  {
-    name: "Supply Chain & Retail Analytics",
-    featured: false,
-    blurb: "EDA on 180K retail orders — market share, fulfillment, delivery risk, profitability.",
-    stack: ["Python", "Pandas", "Seaborn"],
-    tags: ["Python", "EDA"],
-    points: [
-      "Built an exploratory analysis of a global retail supply chain (~180,000 orders) in Python, examining market share, category contribution, inventory health, and order fulfillment to surface operational and profitability insights.",
-      "Quantified late-delivery risk, on-time and processing-accuracy rates, and profit margin per order, pinpointing where the supply chain leaks volume and margin.",
-      "Built treemaps and statistical visualizations to translate operational metrics into stakeholder-ready findings on supply-chain performance.",
-    ],
-    link: "https://github.com/rishimathi2824/Supply-Chain-Analytics",
-  },
-
-  {
-    name: "Scalable & Cloud Analytics",
-    featured: false,
-    blurb: "Distributed processing with PySpark, AWS EMR, and model training on Amazon SageMaker.",
-    stack: ["PySpark", "AWS", "SageMaker"],
-    tags: ["PySpark", "AWS", "Machine Learning"],
-    points: [
-      "Worked through distributed data processing with PySpark on HDFS — DataFrame transformations, the MapReduce word-count pattern, and large-scale EDA.",
-      "Covered batch Spark workloads on AWS EMR against data in S3, including a 1M-record job.",
-      "Followed the end-to-end Amazon SageMaker workflow: training, deploying, and tuning an XGBoost model with a real-time inference endpoint.",
-    ],
-    link: "https://github.com/rishimathi2824/AWS-Scalable-Analytics",
-  },
-
-  {
-    name: "Statistical Modeling & Hypothesis Testing",
-    featured: true,
-    blurb: "Regression & hypothesis testing, pricing analytics, and Monte Carlo simulation — shown through charts, diagnostics, and methods.",
-    stack: ["Python", "statsmodels", "scipy", "NumPy"],
-    tags: ["Python", "Statistics", "Machine Learning"],
-    points: [
-      "Modeled NBA player salary with multiple regression specifications (log transforms, model comparison, residual diagnostics) and tested the 'hot hand' effect with paired t-tests (significant at p = 0.0256).",
-      "Analyzed pricing and name-your-own-price sales data to surface the relationships and significance behind pricing decisions.",
-      "Built a 100,000-run Monte Carlo simulation to evaluate four aircraft-insurance plans against cost-ceiling and downside-risk criteria.",
-    ],
-    link: "https://github.com/rishimathi2824/Statistics-Projects"
-  },
-
-  {
-    name: "Delivery Performance & Profitability Analysis",
-    featured: false,
-    blurb: "Tableau dashboards on 100K Brazilian e-commerce orders — revenue, profitability, and delivery performance.",
-    stack: ["Tableau", "SQL"],
-    tags: ["Tableau", "SQL", "Dashboards"],
-    points: [
-      "Analyzed 100,000 orders (2016–2018) generating $606,288 revenue and $121,258 profit to identify delay drivers, cancellations (80+ per month), and regional bottlenecks using Tableau dashboards.",
-      "Highlighted high-impact regions (e.g., São Paulo) and high-revenue categories, translating findings into recommendations to improve on-time delivery and fulfillment efficiency.",
-      "Built two dashboards — Revenue Analysis and Delivery Performance — on a seven-table Olist dataset joined via SQL.",
-    ],
-    link: "https://github.com/rishimathi2824/Target-Brazil-Analysis",
+    link: "", // TODO: add GitHub repo link for the AML Analytics Agent
   },
   {
     name: "Fraud Analytics",
-    featured: false,
-    blurb: "Large-scale fraud-detection pipeline: feature engineering, deduplication, feature selection, and binary classification.",
-    stack: ["Python", "pandas", "scikit-learn"],
+    featured: true,
+    blurb: "Identity-fraud model on 1M credit applications — 3,000+ engineered variables cut to 20, catching ~59% of fraud in the riskiest 3%.",
+    stack: ["Python", "LightGBM", "Scikit-learn"],
     tags: ["Python", "Machine Learning"],
     points: [
-      "Worked through a fraud-detection pipeline on ~1M records with 3,000+ engineered variables, reduced via deduplication to a leaner modeling set.",
-      "Applied feature selection and trained/evaluated binary classification models to separate fraudulent from legitimate activity.",
-      "Covered the full applied workflow — data exploration, variable creation, model building, and performance evaluation — on real-scale data.",
+      "Ran an end-to-end identity-fraud model on 1M credit applications (1.44% fraud rate), building and evaluating on an out-of-time split.",
+      "Engineered 3,000+ candidate variables and cut them to 20 using LightGBM forward selection, keeping the model lean and interpretable.",
+      "Caught ~59% of fraud in the riskiest 3% of applications on out-of-time data, concentrating review effort where it pays off most.",
     ],
+    link: "", // TODO: add GitHub repo link for Fraud Analytics
   },
   {
     name: "Pentathlon Email Personalization",
@@ -217,7 +137,86 @@ const projects = [
     ],
     link: "https://github.com/rishimathi2824/Pentathlon-Personalization",
   },
+  {
+    name: "Intuit Next-Best-Offer Targeting",
+    featured: true,
+    blurb: "Regression propensity models + A/B testing that drove $380K in incremental profit.",
+    stack: ["Python", "Regression", "A/B Testing"],
+    tags: ["Python", "A/B Testing", "Growth"],
+    points: [
+      "Built regression-based propensity models and automated Python/SQL pipelines to forecast upgrade likelihood across 75,000 small-business customers.",
+      "Designed and analyzed A/B tests to validate lift and tune targeting thresholds, translating results into a repeatable campaign strategy that drove $380K in incremental profit.",
+      "Benchmarked a neural-network model to capture non-linear signals and folded the strongest insights into an interpretable solution to improve targeting quality and stakeholder trust.",
+    ],
+    link: "https://github.com/rishimathi2824/Intuit---Targeting",
+  },
 
+  // ── More projects (not featured). Add as many as you like below. ──
+  {
+    name: "Customer Churn & Lifetime Value Analysis",
+    featured: false,
+    blurb: "Weighted churn model on 39K customers with a 60-month CLV impact model.",
+    stack: ["Python", "Logistic Regression", "Neural Nets"],
+    tags: ["Python", "Machine Learning", "Growth"],
+    points: [
+      "Built a weighted logistic-regression churn model on 39,000 customers calibrated to a 2% base rate, captured non-linear effects via a neural-network benchmark, and identified top churn drivers through permutation importance.",
+      "Designed a data-driven retention strategy and 60-month CLV impact model, prioritizing cohorts with churn up to 4.17% vs. a 2% baseline and validating offer economics with 8% annual growth and a 10% discount rate.",
+      "Translated churn drivers into a targeted retention playbook (device upgrades, overage-plan adjustments, proactive service-quality outreach, segment offers), sizing expected churn reduction across priority cohorts.",
+    ],
+    link: "https://github.com/rishimathi2824/Churn-Prediction",
+  },
+  {
+    name: "Credit Card Financial Dashboard",
+    featured: false,
+    blurb: "Interactive Power BI dashboard on PostgreSQL visualizing $55M in revenue.",
+    stack: ["PostgreSQL", "Power BI", "DAX"],
+    tags: ["Power BI", "SQL", "Dashboards"],
+    points: [
+      "Developed an interactive Power BI dashboard on PostgreSQL to visualize $55M in revenue and $45M in transaction volume.",
+      "Quantified KPIs including delinquency (6.06%) and activation (57%), optimizing risk monitoring.",
+      "Engineered DAX measures tracking WoW performance — found a 28.8% revenue spike and 93% transaction contribution from Blue & Silver segments.",
+    ],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMDczNWZiODYtMDU2ZC00YWYzLWJmMDYtZTEyODU5MWM1OTRkIiwidCI6IjhhMTk4ODczLTRmZWMtNGU3Ni04MTgyLWNhNDc5ZWRiYmQ2MCIsImMiOjZ9",
+  },
+  {
+    name: "Statistical Modeling & Hypothesis Testing",
+    featured: false,
+    blurb: "Regression & hypothesis testing, pricing analytics, and Monte Carlo simulation — shown through charts, diagnostics, and methods.",
+    stack: ["Python", "statsmodels", "scipy", "NumPy"],
+    tags: ["Python", "Statistics", "Machine Learning"],
+    points: [
+      "Modeled NBA player salary with multiple regression specifications (log transforms, model comparison, residual diagnostics) and tested the 'hot hand' effect with paired t-tests (significant at p = 0.0256).",
+      "Analyzed pricing and name-your-own-price sales data to surface the relationships and significance behind pricing decisions.",
+      "Built a 100,000-run Monte Carlo simulation to evaluate four aircraft-insurance plans against cost-ceiling and downside-risk criteria.",
+    ],
+    link: "https://github.com/rishimathi2824/Statistics-Projects",
+  },
+  {
+    name: "Delivery Performance & Profitability Analysis",
+    featured: false,
+    blurb: "Tableau dashboards on 100K Brazilian e-commerce orders — revenue, profitability, and delivery performance.",
+    stack: ["Tableau", "SQL"],
+    tags: ["Tableau", "SQL", "Dashboards"],
+    points: [
+      "Analyzed 100,000 orders (2016–2018) generating $606,288 revenue and $121,258 profit to identify delay drivers, cancellations (80+ per month), and regional bottlenecks using Tableau dashboards.",
+      "Highlighted high-impact regions (e.g., São Paulo) and high-revenue categories, translating findings into recommendations to improve on-time delivery and fulfillment efficiency.",
+      "Built two dashboards — Revenue Analysis and Delivery Performance — on a seven-table Olist dataset joined via SQL.",
+    ],
+    link: "https://github.com/rishimathi2824/Target-Brazil-Analysis",
+  },
+  {
+    name: "Mobile Game Player Targeting & Uplift",
+    featured: false,
+    blurb: "Causal ad experiment plus propensity and uplift modeling to target the persuadable, across logistic, NN, random forest, and XGBoost.",
+    stack: ["Python", "XGBoost", "scikit-learn"],
+    tags: ["Python", "Machine Learning", "Growth"],
+    points: [
+      "Designed a 3-group control/treatment analysis to separate the ad's causal effect from the model's, lifting response from 5.7% to 21.5% and roughly doubling profit at fixed budget.",
+      "Built uplift models (treatment minus control) to target incremental buyers rather than likely buyers, worth ~$13.8K additional profit over a propensity approach on the best 30K of 120K customers.",
+      "Compared logistic regression, neural network, random forest, and XGBoost on gains, AUC, and incremental profit, and derived the profit-optimal targeting fraction from unit economics.",
+    ],
+    link: "https://github.com/rishimathi2824/Propensity-Uplift-Modeling",
+  },
   {
     name: "Experimentation & Profit-Driven Targeting",
     featured: false,
@@ -231,21 +230,32 @@ const projects = [
     ],
     link: "https://github.com/rishimathi2824/Profit-Driven-Targeting",
   },
-
   {
-    name: "Mobile Game Player Targeting & Uplift ",
+    name: "Supply Chain & Retail Analytics",
     featured: false,
-    blurb: "Causal ad experiment plus propensity and uplift modeling to target the persuadable, across logistic, NN, random forest, and XGBoost.",
-    stack: ["Python", "XGBoost", "scikit-learn"],
-    tags: ["Python", "Machine Learning", "Growth"],
+    blurb: "EDA on 180K retail orders — market share, fulfillment, delivery risk, profitability.",
+    stack: ["Python", "Pandas", "Seaborn"],
+    tags: ["Python", "EDA"],
     points: [
-      "Designed a 3-group control/treatment analysis to separate the ad's causal effect from the model's, lifting response from 5.7% to 21.5% and roughly doubling profit at fixed budget.",
-      "Built uplift models (treatment minus control) to target incremental buyers rather than likely buyers, worth ~$13.8K additional profit over a propensity approach on the best 30K of 120K customers.",
-      "Compared logistic regression, neural network, random forest, and XGBoost on gains, AUC, and incremental profit, and derived the profit-optimal targeting fraction from unit economics.",
+      "Built an exploratory analysis of a global retail supply chain (~180,000 orders) in Python, examining market share, category contribution, inventory health, and order fulfillment to surface operational and profitability insights.",
+      "Quantified late-delivery risk, on-time and processing-accuracy rates, and profit margin per order, pinpointing where the supply chain leaks volume and margin.",
+      "Built treemaps and statistical visualizations to translate operational metrics into stakeholder-ready findings on supply-chain performance.",
     ],
-    link: "https://github.com/rishimathi2824/Propensity-Uplift-Modeling",
+    link: "https://github.com/rishimathi2824/Supply-Chain-Analytics",
   },
-
+  {
+    name: "Scalable & Cloud Analytics",
+    featured: false,
+    blurb: "Distributed processing with PySpark, AWS EMR, and model training on Amazon SageMaker.",
+    stack: ["PySpark", "AWS", "SageMaker"],
+    tags: ["PySpark", "AWS", "Machine Learning"],
+    points: [
+      "Worked through distributed data processing with PySpark on HDFS — DataFrame transformations, the MapReduce word-count pattern, and large-scale EDA.",
+      "Covered batch Spark workloads on AWS EMR against data in S3, including a 1M-record job.",
+      "Followed the end-to-end Amazon SageMaker workflow: training, deploying, and tuning an XGBoost model with a real-time inference endpoint.",
+    ],
+    link: "https://github.com/rishimathi2824/AWS-Scalable-Analytics",
+  },
   {
     name: "Snowflake ETL Pipeline",
     featured: false,
