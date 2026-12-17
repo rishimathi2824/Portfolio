@@ -9,7 +9,7 @@ import { useState, useEffect } from "react";
 const profile = {
   name: "Rishikumar Mathiazhagan",
   title: "Data Analyst",
-  bio: "Analyst with 3+ years of experience and an MS in Business Analytics from UC San Diego. I build SQL and Python pipelines that bring together messy, multi-source data, automate repetitive processes, and ship dashboards, predictive models, and AI tools, with client-facing experience scoping analytics and AI solutions and translating requirements into technical projects.",
+  bio: "Analyst with 3+ years of experience and an MS in Business Analytics (UC San Diego) who turns messy, multi-source data into pipelines, models, and AI tools people rely on. Looking to grow in analytics and AI-focused roles where data drives real business decisions.",
   email: "rishimathi@gmail.com",
   phone: "(858) 241-1288",
   linkedin: "https://www.linkedin.com/in/rishimathi",
@@ -20,28 +20,24 @@ const profile = {
 
 const skills = [
   {
-    title: "Programming & Data",
-    items: ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL", "PySpark"],
+    title: "Languages & Tools",
+    items: ["SQL", "Python", "Pandas", "NumPy", "Scikit-learn", "PySpark", "Git / GitHub", "Claude API & LLM Agents"],
   },
   {
-    title: "Modeling & Analytics",
-    items: ["XGBoost", "Predictive Modeling", "Regression & Classification", "A/B Testing", "Hypothesis Testing"],
+    title: "Analytics & Modeling",
+    items: ["XGBoost", "LightGBM", "Predictive Modeling", "A/B Testing", "Hypothesis Testing", "Regression & Classification"],
   },
   {
-    title: "Data Engineering",
-    items: ["ETL / Data Pipelines", "dbt", "Data Quality"],
+    title: "Data & BI",
+    items: ["dbt", "ETL / Data Pipelines", "Data Quality", "PostgreSQL", "Snowflake", "Tableau", "Power BI"],
   },
   {
-    title: "BI & Visualization",
-    items: ["Tableau", "Power BI"],
+    title: "Business",
+    items: ["Requirements Gathering & Solution Scoping", "Stakeholder Management", "Cross-functional Collaboration"],
   },
   {
-    title: "AI & Cloud",
-    items: ["Claude API & LLM Agents", "AI-Assisted Development", "AWS", "Git / GitHub"],
-  },
-  {
-    title: "Consulting & Delivery",
-    items: ["Requirements Gathering & Solution Scoping", "Stakeholder Management"],
+    title: "Certifications",
+    items: ["AWS Certified Cloud Practitioner"],
   },
 ];
 
@@ -51,9 +47,9 @@ const experience = [
     org: "University of California, San Diego, CA",
     when: "05/2025 — Present",
     points: [
-      "Built reusable Python/SQL data-quality pipelines sourcing 30,000+ banking records from 5+ systems, applying validation, reconciliation, duplicate detection, and standardization to flag ~15% of records for review.",
-      "Built a Python scheduling tool with AI-assisted development that loads weekly Excel files and staff shifts into DuckDB, validates them with automated dbt data-quality tests, and applies rule-based logic to allocate each week's work across staff by shift hours.",
-      "Automated Python-based text/email processing and entity matching, filtering out roughly two-thirds of replies that were newsletters and mapping valid records to originating banks by sender domain and message content.",
+      "Maintain reusable Python/SQL data-quality pipelines sourcing 30,000+ banking records from 5+ systems, applying validation, reconciliation, duplicate detection, and standardization to flag ~15% for review.",
+      "Own a DuckDB and dbt pipeline end to end, structuring raw weekly files into staging and mart layers with automated tests and reconciliation checks that traced 198 unmatched records to inconsistent ID formats and cut orphans to 7.",
+      "Automate text/email processing and entity matching in Python, filtering out roughly two-thirds of replies that are newsletters and mapping valid replies to originating banks by sender domain and message content.",
     ],
   },
   {
@@ -61,8 +57,8 @@ const experience = [
     org: "University of California, San Diego, CA",
     when: "04/2025 — 06/2025",
     points: [
-      "Tested hypotheses on what drove customer satisfaction across survey responses and KPI records using SQL and Pandas, identifying order-to-promise time and order status communication as top drivers and recommending pilots on expedited delivery and proactive delay updates.",
-      "Built and compared four predictive models in Python (Scikit-learn) on 12 quarters of survey responses, narrowing dozens of candidate drivers with VIF and permutation importance and reaching 84% weighted precision and 78% recall.",
+      "Tested hypotheses on customer-satisfaction drivers across survey responses and KPI data using SQL and Pandas, identifying order-to-promise time and order status communication as top drivers and recommending delivery pilots.",
+      "Compared four predictive models in Python (Scikit-learn) on 12 quarters of survey responses, narrowing dozens of candidate drivers with VIF and permutation importance and reaching 84% weighted precision and 78% recall.",
       "Developed interactive Tableau dashboards to visualize customer satisfaction and operational KPIs, showing how each key driver moved the score and letting the client monitor trends over time.",
     ],
   },
@@ -71,8 +67,8 @@ const experience = [
     org: "Quantiphi Analytics, Bangalore, India",
     when: "07/2021 — 08/2023",
     points: [
-      "Translated client requirements into clear specifications for Product and Engineering teams and supported delivery of an adaptive e-learning recommendation engine, preparing and validating student-performance data with SQL and Python.",
-      "Collaborated with Product and Engineering teams to map AWS-based data pipelines, developing an understanding of how data moved through Amazon S3, SageMaker, Lambda, and API Gateway for model training and inference.",
+      "Partnered with Product and Engineering leads in project planning, translating client requirements into specifications and supporting delivery of an adaptive e-learning recommendation engine with SQL and Python data preparation.",
+      "Mapped AWS-based data pipelines with the engineering team, learning how data moved through Amazon S3, SageMaker, Lambda, and API Gateway for model training and inference.",
       "Scoped and pitched 60+ analytics and AI prospect conversations across finance, media & entertainment, and healthcare, translating stakeholder requirements into solutions and converting 10–20% into qualified $100K–250K opportunities.",
     ],
   },
@@ -87,7 +83,7 @@ const education = [
   {
     school: "Manipal Institute of Technology, India",
     degree: "B.Tech in Mechanical Engineering",
-    when: "Aug 2021 · GPA 3.62",
+    when: "2017 – 2021 · GPA 3.62",
   },
 ];
 
@@ -105,7 +101,7 @@ const projects = [
     stack: ["Python", "Claude API (Tool Use)", "SQLite", "Streamlit"],
     tags: ["Python", "AI Agents", "SQL"],
     points: [
-      "Built a natural-language analytics agent (Claude API tool-use) that turns plain-English questions into SELECT-only, self-correcting SQL over a 255K-transaction bank database.",
+      "Designed a natural-language analytics agent (Claude API tool-use) that turns plain-English questions into SELECT-only, self-correcting SQL over a 255K-transaction bank database.",
       "Added an evaluation harness that catches plausible-but-wrong answers — such as mixed-currency sums — so the agent fails safely instead of returning confident errors.",
       "Constrained the agent to read-only queries with self-correction, making it safe to point at real transaction data.",
     ],
